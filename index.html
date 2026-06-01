@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Dinner, on us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#00153b; --navy2:#011d4e; --ink:#0a1024;
+    --paper:#f7f4ec; --paper2:#efeadd;
+    --gold:#c9a24b; --gold-soft:#e7cf95;
+    --text:#1d2330; --muted:#6c7385; --line:rgba(10,16,36,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;
+    background:radial-gradient(120% 80% at 50% -10%, var(--navy2) 0%, var(--navy) 45%, var(--ink) 100%);
+    color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:24px 16px;overflow-x:hidden;
+  }
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.04) 1px, transparent 0);background-size:4px 4px;}
+  .card{position:relative;width:100%;max-width:430px;background:var(--paper);border-radius:22px;overflow:hidden;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.04);
+    animation:rise .8s cubic-bezier(.2,.8,.25,1) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.98);}to{opacity:1;transform:none;}}
+
+  .band{position:relative;background:linear-gradient(160deg,var(--navy2),var(--ink));padding:34px 30px 30px;color:var(--paper);}
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .crest{width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;color:var(--gold-soft);animation:fade .9s .15s both;}
+  .crest svg{width:24px;height:24px;stroke:var(--gold-soft);}
+  .kicker{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;animation:fade .9s .25s both;}
+  .band h1{font-family:'Fraunces',serif;font-weight:500;font-size:30px;line-height:1.12;margin-top:10px;letter-spacing:-.01em;animation:fade .9s .35s both;}
+  .band h1 em{font-style:italic;color:var(--gold-soft);}
+
+  .body{padding:30px 30px 12px;}
+  .note{font-family:'Fraunces',serif;font-size:16.5px;line-height:1.62;color:#2b3242;animation:fade .9s .45s both;}
+  .note p{margin-bottom:14px;}
+  .sign{margin-top:22px;animation:fade .9s .6s both;}
+  .sign .name{font-family:'Sacramento',cursive;font-size:38px;line-height:.9;color:var(--navy);}
+  .sign .role{font-size:12.5px;color:var(--muted);margin-top:4px;}
+
+  .divider{display:flex;align-items:center;gap:14px;margin:26px 30px 0;animation:fade .9s .7s both;}
+  .divider .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);}
+  .divider .dot{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+
+  .gift{margin:22px 30px 30px;animation:fade .9s .8s both;}
+  .gift-card{position:relative;background:linear-gradient(155deg,var(--navy2),var(--ink));border-radius:16px;padding:22px;color:var(--paper);
+    border:1px solid rgba(201,162,75,.3);overflow:hidden;}
+  .gift-card::before{content:"";position:absolute;top:-40%;right:-20%;width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(201,162,75,.18),transparent 70%);}
+  .gift-tag{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
+  .gift-name{font-family:'Fraunces',serif;font-size:23px;font-weight:500;margin-top:8px;line-height:1.15;}
+  .gift-desc{font-size:13.5px;color:#c4cbdb;margin-top:9px;line-height:1.5;}
+
+  .field{margin-top:18px;}
+  .flabel{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px;display:block;}
+  .choices{display:flex;flex-direction:column;gap:9px;}
+  .choice{display:flex;align-items:center;gap:13px;background:var(--paper2);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;cursor:pointer;transition:.15s;}
+  .choice:active{transform:scale(.99);}
+  .choice.sel{border-color:var(--gold);background:#fff;box-shadow:0 0 0 1px var(--gold);}
+  .choice .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .choice.sel .radio{border-color:var(--gold);}
+  .choice.sel .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);}
+  .choice .c-main{flex:1;}
+  .choice .c-name{font-size:14.5px;font-weight:600;color:var(--text);}
+  .choice .c-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  input{width:100%;font-family:inherit;font-size:15px;color:var(--text);background:var(--paper2);border:1px solid var(--line);
+    border-radius:12px;padding:14px 15px;outline:none;}
+  input:focus{border-color:var(--gold);background:#fff;}
+
+  .cta{width:100%;margin-top:20px;background:linear-gradient(180deg,var(--gold-soft),var(--gold));color:var(--ink);
+    border:none;border-radius:13px;padding:16px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;font-weight:600;
+    cursor:pointer;transition:.18s;}
+  .cta:hover{filter:brightness(1.04);}
+  .cta:active{transform:scale(.985);}
+  .cta:disabled{opacity:.45;cursor:default;}
+
+  .footnote{text-align:center;font-size:12px;color:var(--muted);padding:0 30px 26px;line-height:1.5;animation:fade .9s .95s both;}
+  .footnote a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px;}
+
+  .confirm{padding:46px 32px 40px;text-align:center;}
+  .seal{width:74px;height:74px;border-radius:50%;background:linear-gradient(155deg,var(--navy2),var(--ink));
+    border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;
+    animation:pop .55s cubic-bezier(.2,.8,.3,1.5) both;}
+  .seal svg{width:32px;height:32px;stroke:var(--gold-soft);}
+  @keyframes pop{from{transform:scale(0) rotate(-20deg);}to{transform:scale(1) rotate(0);}}
+  .confirm h2{font-family:'Fraunces',serif;font-weight:500;font-size:25px;color:var(--navy);}
+  .confirm p{font-size:14.5px;color:var(--muted);margin-top:12px;line-height:1.6;}
+  .confirm .detail{margin-top:20px;background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:15px 18px;
+    font-size:14px;color:var(--text);line-height:1.6;text-align:left;}
+  .confirm .detail b{font-weight:600;}
+  .processing{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin-top:18px;}
+  .spinner{width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+  <div class="card" id="card"><!-- injected --></div>
+
+<script>
+/* ============================================================================
+   ALERT ENDPOINT — paste your Formspree (or Zapier/Make) URL between the quotes.
+     1. Create a free form at formspree.io
+     2. Set its notification email to your address
+     3. Paste the endpoint below, e.g. "https://formspree.io/f/abcd1234"
+   Until set, alerts are logged to the console (open DevTools to see them).
+
+   By default you are emailed ONLY on a real submission ("redeemed"), not on
+   every page open. Flip EMAIL_ON_OPEN to true if you also want open pings.
+============================================================================ */
+const ALERT_ENDPOINT = "https://formspree.io/f/mlgvykqg"; // <-- paste your Formspree URL here
+const EMAIL_ON_OPEN  = false;
+
+function notify(event, payload){
+  payload = payload || {};
+  // flat, human-readable fields so the email body is tidy
+  const data = {
+    _subject: event === "redeemed"
+      ? `🍽️ Dinner card requested — ${payload.restaurant || ""} for ${payload.name || ""}`
+      : `Launch pad ${event} — ${payload.name || ""}`,
+    event,
+    gift: "dinner",
+    recipient: payload.name || "",
+    restaurant: payload.restaurant || "",
+    send_card_to: payload.send_to || "",
+    time: new Date().toLocaleString()
+  };
+  console.log("[ALERT]", data);
+
+  if(!ALERT_ENDPOINT) return Promise.resolve();
+  if(event !== "redeemed" && !EMAIL_ON_OPEN) return Promise.resolve();
+
+  return fetch(ALERT_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(data)
+  }).catch(()=>{});
+}
+
+/* ---- recipient (single standalone gift; personalize name/note as needed) ---- */
+const R = {
+  name:"Marcus",
+  monogram:"dinner",
+  kicker:"With congratulations",
+  headline:"Young Gun of the Year,<br><em>Marcus.</em>",
+  note:[
+    "Congratulations on Young Gun of the Year at the Wealth Professional Awards — a standout nod among a deep field of Canada's best advisors. Building a practice of that calibre this early in a career doesn't happen by accident; it's a lot of disciplined, client-first work that clearly hasn't gone unnoticed.",
+    "No agenda here. I just wanted to mark the moment with a good dinner, on me. Pick the spot that suits you below and tell us where to send your e-gift card."
+  ],
+  signer:"Matt",
+  signerRole:"— with genuine admiration"
+};
+
+/* ---- restaurant options (Vancouver fine dining) ---- */
+const OPTIONS = [
+  { id:"botanist",    name:"Botanist",    meta:"Fairmont Pacific Rim · Coal Harbour" },
+  { id:"nightingale", name:"Nightingale", meta:"Modern shared plates · Downtown" },
+  { id:"carderos",    name:"Cardero's",   meta:"Waterfront seafood · Coal Harbour" }
+];
+
+const card = document.getElementById("card");
+let selected = null;
+
+notify("opened", { name:R.name });  // fire "opened" alert on load
+
+function esc(s){return (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function render(){
+  card.innerHTML = `
+    <div class="band">
+      <div class="crest">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3v7a3 3 0 0 0 6 0V3M8 3v18M19 3c-1.5 0-3 1.8-3 5s.6 4 1.5 4H19V3z"/>
+        </svg>
+      </div>
+      <div class="kicker">${esc(R.kicker)}</div>
+      <h1>${R.headline}</h1>
+    </div>
+    <div class="body">
+      <div class="note">${R.note.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+      <div class="sign">
+        <div class="name">${esc(R.signer)}</div>
+        <div class="role">${esc(R.signerRole)}</div>
+      </div>
+    </div>
+    <div class="divider"><span class="ln"></span><span class="dot">your gift</span><span class="ln"></span></div>
+    <div class="gift">
+      <div class="gift-card">
+        <div class="gift-tag">Dinner, on us</div>
+        <div class="gift-name">A dining e-gift card</div>
+        <div class="gift-desc">Choose your restaurant, tell us where to send it, and it lands in your inbox shortly.</div>
+      </div>
+
+      <div class="field">
+        <label class="flabel">Choose your restaurant</label>
+        <div class="choices" id="choices">
+          ${OPTIONS.map(o=>`
+            <div class="choice" data-id="${o.id}">
+              <div class="radio"></div>
+              <div class="c-main">
+                <div class="c-name">${esc(o.name)}</div>
+                <div class="c-meta">${esc(o.meta)}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="email">Where should we send your e-card?</label>
+        <input type="email" id="email" placeholder="you@email.com" />
+      </div>
+
+      <button class="cta" id="send" disabled>Send my dinner card</button>
+    </div>
+    <div class="footnote">
+      No strings — just a thank-you. <a href="#" id="more">A little about why</a>, if you're curious.
+    </div>`;
+
+  const choices = card.querySelectorAll(".choice");
+  const send = card.querySelector("#send");
+  choices.forEach(el=>el.addEventListener("click",()=>{
+    choices.forEach(x=>x.classList.remove("sel"));
+    el.classList.add("sel");
+    selected = el.dataset.id;
+    send.disabled = false;
+  }));
+  send.addEventListener("click", submit);
+  card.querySelector("#more").addEventListener("click",(e)=>{e.preventDefault(); notify("clicked_more",{name:R.name}); alert("(Prototype) An optional, secondary note about who I am / what I'm building would live here.");});
+}
+
+function submit(){
+  const email = (card.querySelector("#email")||{}).value || "";
+  if(!selected) return;
+  if(!validEmail(email)){ flash("#email"); return; }
+  const opt = OPTIONS.find(o=>o.id===selected);
+
+  // ALERT TO YOU — everything needed to buy the right card and send it now
+  notify("redeemed", {
+    name: R.name,
+    restaurant: opt.name,
+    send_to: email
+  });
+
+  card.innerHTML = `
+    <div class="confirm">
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>Your dinner is on its way.</h2>
+      <p>We're sending your e-gift card now.</p>
+      <div class="detail">
+        <b>${esc(opt.name)}</b><br>
+        <b>Sending to:</b> ${esc(email)}
+      </div>
+      <div class="processing" id="proc"><span class="spinner"></span> Preparing your e-card…</div>
+    </div>`;
+  setTimeout(()=>{
+    const proc = card.querySelector("#proc");
+    if(proc) proc.innerHTML = `<span style="color:var(--gold)">✓</span> <span style="color:var(--text)">Sent — check your inbox shortly. Enjoy dinner.</span>`;
+  }, 2600);
+}
+
+function validEmail(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+function flash(sel){ const el=card.querySelector(sel); if(!el) return; el.style.borderColor="#c0392b"; el.focus(); setTimeout(()=>el.style.borderColor="",1200); }
+
+render();
+</script>
+</body>
+</html>
